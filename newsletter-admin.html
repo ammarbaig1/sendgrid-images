@@ -1,0 +1,1020 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Newsletter Admin</title>
+        <style>
+            /* @import url("https://fonts.googleapis.com/css2?family=Bebas+Neue&display=swap"); */
+            /* @import url("https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Didact+Gothic&display=swap"); */
+            @import url("https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Poppins:wght@400;600;800&display=swap");
+
+            body {
+                font-family: Arial, sans-serif;
+                max-width: 1200px;
+                margin: 20px auto;
+                padding: 20px;
+                background: #f0f0f0;
+            }
+
+            #newsletterPreview {
+                background-color: #39347f;
+            }
+
+            .bebas-neue-regular {
+                font-family: "Bebas Neue", sans-serif;
+                font-weight: 400;
+                font-style: normal;
+            }
+
+            .didact-gothic-regular {
+                font-family: "Didact Gothic", sans-serif;
+                font-weight: 400;
+                font-style: normal;
+            }
+
+            .container {
+                background: #fff;
+                padding: 20px;
+                border-radius: 8px;
+                box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+            }
+
+            .controls {
+                background: #f5f5f5;
+                padding: 20px;
+                border-radius: 8px;
+                margin-bottom: 20px;
+            }
+
+            input {
+                padding: 10px;
+                width: 100px;
+                margin-right: 10px;
+            }
+
+            button {
+                padding: 10px 20px;
+                margin: 5px;
+                cursor: pointer;
+                border: none;
+                border-radius: 4px;
+                font-size: 14px;
+            }
+
+            .preview-btn {
+                background: #5b8def;
+                color: white;
+            }
+
+            .send-btn {
+                background: #5cb176;
+                color: white;
+            }
+
+            .json-btn {
+                background: #888;
+                color: white;
+            }
+
+            .preview-btn:hover {
+                background: #4a7bcf;
+            }
+
+            .send-btn:hover {
+                background: #4a9f5f;
+            }
+
+            button:disabled {
+                opacity: 0.5;
+                cursor: not-allowed;
+            }
+
+            /* Newsletter Preview Styles */
+            .newsletter-preview {
+                background: #ffffff;
+                max-width: 700px;
+                margin: 20px auto;
+                font-family: Arial, sans-serif;
+                border: 1px solid #ddd;
+            }
+
+            .newsletter-header {
+                padding: 30px;
+                text-align: center;
+            }
+
+            .newsletter-header h1 {
+                margin: 0;
+                color: #44acff;
+                text-transform: uppercase;
+                font-size: 64px;
+            }
+
+            .newsletter-section {
+                padding: 30px;
+                margin: 0px 40px 0px 40px;
+                border-radius: 0.5rem;
+                font-family: "Bebas Neue", sans-serif;
+                border-bottom: 1px solid #eee;
+                font-size: 64px;
+            }
+
+            .feadback-section {
+                background-color: #e6e8ec;
+                padding: 60px 40px;
+                font-family: "Bebas Neue", sans-serif;
+                font-size: 64px;
+            }
+
+            .feadback-section h2 {
+                margin: 0;
+                color: #44acff;
+                direction: ltr;
+                font-size: 64px;
+                font-weight: 700;
+                letter-spacing: normal;
+                line-height: 1;
+                text-align: center;
+                margin-top: 0;
+                margin-bottom: 0;
+                font-family: "Bebas Neue", sans-serif;
+            }
+
+            .feadback-section p {
+                color: #44acff;
+                direction: ltr;
+                font-size: 24px;
+                font-weight: 400;
+                letter-spacing: 0px;
+                line-height: 1.2;
+                text-align: center;
+                font-family: "Didact Gothic", sans-serif;
+            }
+
+            .blog-section {
+                margin-top: 60px;
+                padding: 0px 40px 60px 40px;
+                font-family: "Bebas Neue", sans-serif;
+                border-bottom: 1px solid #eee;
+                font-size: 64px;
+                background-color: #e6e8ec;
+            }
+
+            .case-study-section {
+                padding: 0px 40px 40px 40px;
+                font-family: "Bebas Neue", sans-serif;
+            }
+
+            .newsletter-section h2 {
+                color: #1a1a1a;
+                font-size: 24px;
+                margin-top: 0;
+            }
+
+            .newsletter-section p {
+                color: #666;
+                line-height: 1.6;
+            }
+
+            .cta-button {
+                text-transform: uppercase;
+                text-decoration: none;
+                background-color: rgb(57, 52, 127);
+                border-width: 0px;
+                border-style: solid;
+                border-color: transparent;
+                border-radius: 1100px;
+                color: rgb(255, 255, 255);
+                display: inline-block;
+                font-family: "Bebas Neue", sans-serif;
+                font-size: 20px;
+                font-weight: 700;
+                padding: 20px 30px;
+                text-align: center;
+                width: auto;
+                word-break: keep-all;
+                letter-spacing: normal;
+                transition: 0.3s;
+                letter-spacing: 3.6px;
+            }
+
+            .blog-cta-parent {
+                margin-top: 60px;
+                text-transform: uppercase;
+                text-decoration: none;
+                background-color: #44acff;
+                border-width: 0px;
+                border-style: solid;
+                border-color: transparent;
+                border-radius: 1100px;
+                color: rgb(255, 255, 255);
+                display: inline-block;
+                font-family: "Bebas Neue", sans-serif;
+                font-size: 20px;
+                font-weight: 700;
+                padding: 15px 30px;
+                text-align: center;
+                width: auto;
+                word-break: keep-all;
+                letter-spacing: normal;
+                transition: 0.3s;
+                letter-spacing: 3.6px;
+            }
+
+            .blog-cta-child {
+                text-decoration: underline;
+                color: #44acff;
+                font-size: 20px;
+                font-family: "Didact Gothic", sans-serif;
+                -webkit-text-stroke: 0.3px #44acff;
+            }
+
+            .case-study-cta {
+                text-transform: uppercase;
+                text-decoration: none;
+                background-color: #44acff;
+                border-width: 0px;
+                border-style: solid;
+                border-color: transparent;
+                border-radius: 1100px;
+                color: rgb(255, 255, 255);
+                display: inline-block;
+                font-family: "Bebas Neue", sans-serif;
+                font-size: 20px;
+                font-weight: 700;
+                padding: 15px 30px;
+                text-align: center;
+                width: auto;
+                word-break: keep-all;
+                letter-spacing: normal;
+                transition: 0.3s;
+                letter-spacing: 3.6px;
+            }
+
+            .body-text {
+                font-family: "Didact Gothic", sans-serif;
+                font-size: 24px;
+            }
+
+            .blog-grid {
+                display: grid;
+                grid-template-columns: repeat(2, 1fr);
+                gap: 20px;
+            }
+
+            .blog-item {
+                border: 1px solid #eee;
+                border-radius: 8px;
+                overflow: hidden;
+                background: #f9f9f9;
+                width: 100%;
+            }
+
+            .blog-item img {
+                width: 100%;
+                height: 200px;
+                object-fit: cover;
+            }
+
+            .blog-content {
+                padding: 15px;
+            }
+
+            .blog-content h3 {
+                margin-top: 0;
+                color: #44acff;
+                font-family: "Didact Gothic", sans-serif;
+                -webkit-text-stroke: 0.3px #44acff;
+                font-size: 24px;
+                font-weight: 400;
+                display: -webkit-box;
+                -webkit-line-clamp: 3;
+                -webkit-box-orient: vertical;
+                overflow: hidden;
+                text-overflow: ellipsis;
+            }
+
+            .blog-content p {
+                color: #808080;
+                font-family: "Didact Gothic", sans-serif;
+                font-size: 16px;
+            }
+
+            .case-study-item {
+                border-radius: 0.5rem;
+                overflow: hidden;
+                background: #f9f9f9;
+                margin-bottom: 20px;
+            }
+
+            .case-study-item img {
+                float: left;
+                width: 48%;
+                height: 320px;
+                object-fit: cover;
+            }
+
+            .case-study-content {
+                float: left;
+                width: 52%;
+                padding: 15px;
+                box-sizing: border-box;
+                padding-left: 45px;
+            }
+
+            .case-study-content h3 {
+                font-family: "Bebas Neue", sans-serif;
+                margin-bottom: 0px;
+                color: #44acff;
+                direction: ltr;
+                font-size: 30px;
+                letter-spacing: normal;
+                line-height: 1.2;
+                display: -webkit-box;
+                -webkit-line-clamp: 2;
+                -webkit-box-orient: vertical;
+                overflow: hidden;
+                text-overflow: ellipsis;
+            }
+
+            .case-study-content p {
+                color: #44acff;
+                direction: ltr;
+                font-family: "Didact Gothic", sans-serif;
+                font-size: 22px;
+                font-weight: 400;
+                letter-spacing: 0px;
+                line-height: 1.2;
+                text-align: left;
+
+                display: -webkit-box;
+                -webkit-line-clamp: 3;
+                -webkit-box-orient: vertical;
+                overflow: hidden;
+                text-overflow: ellipsis;
+            }
+
+            .case-study-content .case-study-item::after {
+                content: "";
+                display: block;
+                clear: both;
+            }
+
+            .video-section {
+                text-align: center;
+                padding: 60px 40px;
+            }
+
+            .video-section h2 {
+                margin: 0;
+                color: #44acff;
+                direction: ltr;
+                font-size: 64px;
+                font-weight: 700;
+                letter-spacing: normal;
+                line-height: 1;
+                text-align: center;
+                margin-top: 0;
+                margin-bottom: 0;
+                font-family: "Bebas Neue", sans-serif;
+            }
+
+            .video-section p {
+                color: #44acff;
+                direction: ltr;
+                font-size: 24px;
+                font-weight: 400;
+                letter-spacing: 0px;
+                line-height: 1.2;
+                text-align: center;
+                font-family: "Didact Gothic", sans-serif;
+            }
+
+            .video-placeholder {
+                background: #000;
+                color: white;
+                padding: 60px;
+                margin: 15px 0;
+                border-radius: 4px;
+            }
+
+            .hero-section {
+                padding: 0px 0px 60px 0px;
+            }
+
+            .book-demo-section {
+                background-color: #44acff;
+                background-image: url("./Study_ClosingBG.png");
+                background-repeat: no-repeat;
+                background-size: cover;
+                padding: 60px 40px 60px 40px;
+                margin: 0 auto;
+            }
+
+            .hero-section h2 {
+                color: #44acff;
+                direction: ltr;
+                font-size: 64px;
+                font-weight: 700;
+                letter-spacing: normal;
+                line-height: 1;
+                text-align: center;
+                font-family: "Bebas Neue", sans-serif;
+                padding: 60px 40px 40px 40px;
+                margin: 0;
+            }
+
+            .book-demo-section h2 {
+                margin: 0;
+                color: #ffffff;
+                direction: ltr;
+                font-size: 44px;
+                font-weight: 700;
+                letter-spacing: normal;
+                line-height: 1.2;
+                text-align: center;
+                margin-top: 0;
+                margin-bottom: 0;
+                font-family: "Bebas Neue", sans-serif;
+            }
+
+            .book-demo-section p {
+                color: #ffffff;
+                direction: ltr;
+                font-family: "AvantGarde", Arial, sans-serif;
+                font-size: 24px;
+                font-weight: 400;
+                text-align: center;
+                letter-spacing: 0px;
+                padding-bottom: 20px;
+                /* margin: 0px;
+                padding: 30px 0px 40px 0px; */
+            }
+
+            .book-demo-section img {
+                width: 100%;
+                border-radius: 1rem;
+            }
+
+            .newsletter-footer {
+                background: #2d2d2d;
+                color: white;
+                padding: 50px 20px 50px 20px;
+                text-align: center;
+                font-size: 12px;
+            }
+
+            #jsonResult {
+                margin-top: 20px;
+                padding: 15px;
+                background: #f5f5f5;
+                border-radius: 4px;
+                white-space: pre-wrap;
+                max-height: 320px;
+                overflow-y: auto;
+                font-family: monospace;
+                font-size: 12px;
+                display: none;
+            }
+
+            .error {
+                color: red;
+                background: #ffe6e6;
+                padding: 15px;
+                border-radius: 4px;
+                margin-top: 10px;
+            }
+        </style>
+    </head>
+
+    <body>
+        <div class="container">
+            <div class="controls">
+                <h1>Newsletter Admin</h1>
+                <div>
+                    <label>Newsletter ID:</label>
+                    <input type="number" id="newsletterId" value="1" />
+                    <button class="preview-btn" id="previewBtn">Preview</button>
+                    <button class="send-btn" id="sendBtn">
+                        Send Newsletter
+                    </button>
+                    <button class="json-btn" id="jsonBtn">Show JSON</button>
+                </div>
+                <div id="jsonResult"></div>
+            </div>
+
+            <div id="newsletterPreview"></div>
+        </div>
+
+        <script>
+            const API_URL = "http://localhost:1337/api";
+            const API_TOKEN =
+                "a3523ab2c40f9165a8fa42d1101e5b047d9fddae4a184d233ec7a1830b1b28d06650a759129a39f0e3c697e7f347f56d50a316fc4fc31f8c81b2209c6f22f9340b65e8d7d6fa0e6d4af9441a6fcf343f744d892e649cfcdeb91aea6762bfbe45064f52ea4be31bac4edd1e4241d6e14010fb7886c38490dd8b65fc20797ea5dc";
+
+            let currentNewsletterData = null;
+
+            document.addEventListener("DOMContentLoaded", function () {
+                document
+                    .getElementById("previewBtn")
+                    .addEventListener("click", previewNewsletter);
+                document
+                    .getElementById("sendBtn")
+                    .addEventListener("click", sendNewsletter);
+                document
+                    .getElementById("jsonBtn")
+                    .addEventListener("click", toggleJSON);
+            });
+
+            function toggleJSON() {
+                const jsonResult = document.getElementById("jsonResult");
+                if (jsonResult.style.display === "none") {
+                    if (currentNewsletterData) {
+                        jsonResult.innerHTML = JSON.stringify(
+                            currentNewsletterData,
+                            null,
+                            2
+                        );
+                        jsonResult.style.display = "block";
+                    }
+                } else {
+                    jsonResult.style.display = "none";
+                }
+            }
+
+            async function previewNewsletter() {
+                const id = document.getElementById("newsletterId").value;
+                const previewDiv = document.getElementById("newsletterPreview");
+                const previewBtn = document.getElementById("previewBtn");
+
+                previewDiv.innerHTML =
+                    '<p style="text-align:center; padding: 40px;">Loading...</p>';
+                previewBtn.disabled = true;
+
+                try {
+                    const response = await fetch(
+                        `${API_URL}/newsletters/${id}/preview`,
+                        {
+                            method: "GET",
+                            headers: {
+                                Authorization: `Bearer ${API_TOKEN}`,
+                                "Content-Type": "application/json",
+                            },
+                        }
+                    );
+
+                    if (!response.ok) {
+                        throw new Error(
+                            `HTTP ${response.status}: ${response.statusText}`
+                        );
+                    }
+
+                    const data = await response.json();
+                    currentNewsletterData = data;
+
+                    renderNewsletterPreview(data);
+                } catch (error) {
+                    console.error("Error details:", error);
+                    previewDiv.innerHTML = `<div class="error">Error: ${error.message}<br><br>Check browser console (F12) for more details.</div>`;
+                } finally {
+                    previewBtn.disabled = false;
+                }
+            }
+
+            function renderNewsletterPreview(data) {
+                const previewDiv = document.getElementById("newsletterPreview");
+
+                let html = '<div class="newsletter-preview">';
+
+                // Header
+                html += `<div class="header-section"
+                style="background:#44acff; text-align:center;
+                padding-bottom: 35px;
+                padding-top: 35px;"
+                ><img src="./Logo.png" alt="" style="width: 25rem"; height: auto; />
+                    </div>`;
+                // <h1>${data.Subject || "Newsletter"}</h1>
+
+                // Heading Component
+                if (data.Heading) {
+                    const heroImageUrl = data.Heading.Cover_Image?.url || "";
+                    html += `
+                                <div class="hero-section">
+                                      <img src="${heroImageUrl}" style="
+                                                      display: block;
+                                                      height: auto;
+                                                      border: 0;
+                                                      width: 100%;
+                                                    " width="700" alt="Hero Image" title="Hero Image" height="auto" />
+                                    <h2>${data.Heading.Heading || ""}</h2>
+                                            <div style="text-align:center">
+                                                <a href="${
+                                                    data.Heading.Button_Url ||
+                                                    "#"
+                                                }" class="cta-button">
+                                                    ${data.Heading.Button_Text}
+                                                    </a>
+                                                    </div>
+                                    
+                                </div>
+                            `;
+                }
+
+                // Tips Component
+                if (data.Tips) {
+                    html += `
+                                <div class="newsletter-section" style="background: #44ACFF;">
+                                    <h2
+                                    style="
+                                                  margin: 0;
+                                                  color: #ffffff;
+                                                  direction: ltr;
+                                                  font-size: 44px;
+                                                  font-weight: 700;
+                                                  letter-spacing: normal;
+                                                  line-height: 1.2;
+                                                  text-align: left;
+                                                  margin-top: 0;
+                                                  margin-bottom: 0;
+                                                  mso-line-height-alt: 48px;
+                                                "
+                                    >Tip of the Week</h2>
+                                    <p class="body-text"
+                                    style="list-style: none;
+                                    color:white;
+                                                  padding: 0px;
+                                                  margin-top: 25px;
+                                                  margin-bottom: 25px;
+                                                  ">
+                                    ${data.Tips.Tip || ""}</p>
+                                    ${
+                                        data.Tips.Button_Text
+                                            ? `
+                                            <div style="text-align:center">
+                                        <a href="${
+                                            data.Tips.Button_Url || "#"
+                                        }" class="cta-button">
+                                            ${data.Tips.Button_Text}
+                                        </a>
+                                        </div>
+                                    `
+                                            : ""
+                                    }
+                                </div>
+                            `;
+                }
+
+                // Blog Posts
+                if (data.blog_posts && data.blog_posts.length > 0) {
+                    html += `
+                                <div class="blog-section">
+                                    <h2
+                                    style="line-height: 1;
+                                    color: #44acff;
+                text-transform: uppercase;
+                text-align:center;
+                font-size: 64px;
+                margin:0px;
+                padding-top:60px;
+                padding-bottom:60px;
+
+                "
+                                    >Latest Blogs</h2>
+                                    <div class="blog-grid">
+                            `;
+
+                    data.blog_posts.forEach((post) => {
+                        const imageUrl =
+                            post.featured_image?.url ||
+                            post.thumbnail?.url ||
+                            "";
+                        html += `
+                                    <div class="blog-item">
+                                        ${
+                                            imageUrl
+                                                ? `<img src="${imageUrl}" alt="${
+                                                      post.title || ""
+                                                  }" />`
+                                                : ""
+                                        }
+                                        <div class="blog-content">
+                                            <h3>${post.title || "Untitled"}</h3>
+                                            <p>${
+                                                post.excerpt ||
+                                                post.description?.substring(
+                                                    0,
+                                                    150
+                                                ) ||
+                                                "No description available"
+                                            }</p>
+                                            <a href="${
+                                                post.slug
+                                                    ? `/blog/${post.slug}`
+                                                    : "#"
+                                            }" class="blog-cta-child">Read More →</a>
+                                        </div>
+                                    </div>
+                                `;
+                    });
+
+                    html += `
+
+                                </div>
+                                  <div style="text-align:center">
+                                    <a href="" class="blog-cta-parent">View All</a>
+                                    </div>
+
+                                    </div>
+                            `;
+                }
+
+                // Case Studies
+                if (data.case_studies && data.case_studies.length > 0) {
+                    html += `
+                                <div class="case-study-section">
+                                    <h2
+                                    style="line-height: 1;
+                                    color: #44acff;
+                text-transform: uppercase;
+                text-align:center;
+                font-size: 64px;
+                margin-top:0px;
+                margin-bottom:0px;
+                padding-top:60px;
+                padding-bottom:60px;"
+                                    >Latest Case Study</h2>
+                            `;
+
+                    data.case_studies.forEach((study) => {
+                        const imageUrl =
+                            study.featured_image?.url ||
+                            study.thumbnail?.url ||
+                            "";
+                        html += `
+                                    <div class="case-study-item">
+                                        ${
+                                            imageUrl
+                                                ? `<img src="${imageUrl}" alt="${
+                                                      study.title || ""
+                                                  }" />`
+                                                : ""
+                                        }
+                                        <div class="case-study-content">
+                                            <h3>${
+                                                study.title || "Untitled"
+                                            }</h3>
+                                            <p>${
+                                                study.excerpt ||
+                                                study.description?.substring(
+                                                    0,
+                                                    150
+                                                ) ||
+                                                "No description available"
+                                            }</p>
+                                            <a href="${
+                                                study.slug
+                                                    ? `/case-studies/${study.slug}`
+                                                    : "#"
+                                            }" class="case-study-cta">Read Case Study
+            </a>
+                                        </div>
+                                    </div>
+                                `;
+                    });
+
+                    html += `</div>`;
+                }
+
+                // Feedback Component
+                if (data.Feedback) {
+                    html += `
+                                <div class="feadback-section">
+                                    <h2>${
+                                        data.Feedback.Heading ||
+                                        "We Value Your Feedback"
+                                    }</h2>
+                                    <p>${data.Feedback.Description || ""}</p>
+                                    ${
+                                        data.Feedback.Button_Text
+                                            ? `
+                                           <div style="text-align: center;">
+                                                <a href="${
+                                                    data.Feedback.Button_Url ||
+                                                    "#"
+                                                }" class="cta-button">
+                                                    ${data.Feedback.Button_Text}
+                                                    </a>
+                                                    </div>
+                                    `
+                                            : ""
+                                    }
+                                    ${
+                                        data.Feedback.Further_Details
+                                            ? `
+                                        <p style="
+                                        color: #44ACFF;
+                                        margin:0px;
+                                        margin-top:2rem;
+                direction: ltr;
+                font-family: 'Lato', Tahoma, Verdana, Segoe, sans-serif;
+                font-size: 18px;
+                font-weight: 400;
+                letter-spacing: 0px;
+                line-height: 1.2;
+                text-align: center;
+                mso-line-height-alt: 19px;
+                font-style: italic;
+                                        ">
+                                            ${data.Feedback.Further_Details}
+                                        </p>
+                                    `
+                                            : ""
+                                    }
+                                </div>
+                            `;
+                }
+
+                // Video Section
+                if (data.Video_Section) {
+                    html += `
+                                    <div class="video-section">
+                                        <h2
+                                        style="margin-bottom:60px"
+                                        >${
+                                            data.Video_Section.Heading ||
+                                            "Featured Video"
+                                        }</h2>
+                                        <a href="${
+                                            data.Video_Section.Youtube_Url
+                                        }" target="_blank" style="position: relative; display: inline-block; width: 100%; height: 30rem; border-radius: 1rem; overflow: hidden;">
+                              <img src="./mlh-vid.png" alt="" style="width: 100%; height: 100%; object-fit: contain; display: block; background-color: #479efa;">
+
+                              <div style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; 
+                background: rgba(0,0,0,0.5);"></div>
+
+                              <img src="./youtube-red.png" alt="Play" style="position: absolute; top: 50%; left: 50%; 
+             transform: translate(-50%, -50%); width: 5rem;">
+                            </a>
+                                        <p
+                                        style="margin-bottom:0px"
+                                        >${
+                                            data.Video_Section.Description || ""
+                                        }</p>
+                                    </div>
+
+                            `;
+                }
+
+                // Book A Demo
+                if (data.Book_A_Demo) {
+                    const demoImageUrl = data.Book_A_Demo.Image?.url || "";
+                    html += `
+                                    <div class="book-demo-section">
+                                        <h2>${
+                                            data.Book_A_Demo.Title ||
+                                            "Book a Demo"
+                                        }</h2>
+                                        <p>${
+                                            data.Book_A_Demo.Description || ""
+                                        }</p>
+
+                                        ${
+                                            demoImageUrl
+                                                ? `<img src="${demoImageUrl}" alt="${
+                                                      data.Book_A_Demo.Title ||
+                                                      ""
+                                                  }" />`
+                                                : ""
+                                        }
+                                        ${
+                                            data.Book_A_Demo.Button_Text
+                                                ? `
+                                                <div
+                                                style="text-align:center;
+                                                padding-top:40px
+                                                "
+                                                >
+                                            <a href="${
+                                                data.Book_A_Demo.Button_Url ||
+                                                "#"
+                                            }" class="cta-button" style="">
+                                                ${data.Book_A_Demo.Button_Text}
+                                            </a>
+                                                    </div>
+
+                                        `
+                                                : ""
+                                        }
+                                    </div>
+
+                            `;
+                }
+
+                // Footer
+                html += `
+                <div class="newsletter-footer">
+                    <img src="./Logo.png" alt="" style="width: 30rem"; height: auto; />
+                    <div
+                    style="margin-top:2rem; margin-bottom:2rem;">
+                      <img src="./facebook.png" alt="facebook" style="width:1.5rem; margin-right:0.5rem" />
+                      <img src="./youtube.png" alt="facebook" style="width:1.5rem; margin-right:0.5rem"" />
+                      <img src="./linkedin.png" alt="facebook" style="width:1.5rem; margin-right:0.5rem"" />
+                      <img src="./instagram.png" alt="facebook" style="width:1.5rem; margin-right:0.5rem"" />
+                    </div>
+                                <p>© 2025 Your Company. All rights reserved.</p>
+                                <p><a href="#" style="color: #5B8DEF;">Unsubscribe</a> | <a href="#" style="color: #5B8DEF;">Update Preferences</a></p>
+                            </div>
+                        `;
+                html += "</div>";
+                previewDiv.innerHTML = html;
+            }
+
+            async function sendNewsletter() {
+                if (
+                    !confirm(
+                        "Are you sure you want to send this newsletter to Make.com?"
+                    )
+                ) {
+                    return;
+                }
+
+                const id = document.getElementById("newsletterId").value;
+                const sendBtn = document.getElementById("sendBtn");
+                const MAKE_WEBHOOK_URL =
+                    "https://hook.us2.make.com/acpyk3fl68g41cn4we2damwxu3lwf755";
+
+                sendBtn.disabled = true;
+                sendBtn.textContent = "Sending...";
+
+                try {
+                    const response = await fetch(
+                        `${API_URL}/newsletters/${id}/send`,
+
+                        {
+                            method: "POST",
+                            headers: {
+                                Authorization: `Bearer ${API_TOKEN}`,
+                                "Content-Type": "application/json",
+                            },
+                        }
+                    );
+
+                    if (!response.ok) {
+                        console.log("Response", response);
+                        throw new Error(
+                            `HTTP ${response.status}: ${response.statusText}`
+                        );
+                    }
+
+                    const newsletterData = await response.json();
+
+                    console.log("newsletterData", newsletterData);
+
+                    // const webhookResponse = await fetch(MAKE_WEBHOOK_URL, {
+                    //     method: "POST",
+                    //     headers: { "Content-Type": "application/json" },
+                    //     body: JSON.stringify({
+                    //         subject:
+                    //             newsletterData.data?.attributes?.Subject ||
+                    //             "Newsletter",
+                    //         heading:
+                    //             newsletterData.data?.attributes?.Heading
+                    //                 ?.Heading || "",
+                    //         tips:
+                    //             newsletterData.data?.attributes?.Tips?.Tip ||
+                    //             "",
+                    //         feedback:
+                    //             newsletterData.data?.attributes?.Feedback
+                    //                 ?.Description || "",
+                    //         blogs:
+                    //             newsletterData.data?.attributes?.blog_posts ||
+                    //             [],
+                    //         caseStudies:
+                    //             newsletterData.data?.attributes?.case_studies ||
+                    //             [],
+                    //         videoSection:
+                    //             newsletterData.data?.attributes
+                    //                 ?.Video_Section || {},
+                    //         bookDemo:
+                    //             newsletterData.data?.attributes?.Book_A_Demo ||
+                    //             {},
+                    //     }),
+                    // });
+
+                    // if (!webhookResponse.ok) {
+                    //     throw new Error(
+                    //         `Webhook Error: ${webhookResponse.statusText}`
+                    //     );
+                    // }
+
+                    console.log("Data sent successfully to Make.com webhook");
+                    alert("Newsletter sent successfully to Make.com!");
+                } catch (error) {
+                    console.error("Error details:", error);
+                    alert("Error: " + error.message);
+                } finally {
+                    sendBtn.disabled = false;
+                    sendBtn.textContent = "Send Newsletter";
+                }
+            }
+        </script>
+    </body>
+</html>
